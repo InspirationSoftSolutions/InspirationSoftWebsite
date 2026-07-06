@@ -12,6 +12,7 @@ export const services = [
   ['Website Design', 'Professional, responsive interfaces with clear content, elegant motion, fast loading, and a brand-first visual system.'],
   ['Logo Creation', 'Distinct logo concepts, refinements, usage guidelines, and launch-ready brand assets for digital and print.'],
   ['Software Development', 'End-to-end software planning, UI, backend, integrations, testing, deployment, and long-term enhancements.'],
+  ['App Development', 'Native and cross-platform mobile applications built with Flutter, Android Studio, and modern app frameworks for iOS and Android.'],
   ['Website Development', 'Corporate websites, product sites, CMS-enabled pages, landing pages, SEO structure, and performance-minded delivery.'],
   ['Database Development', 'Relational database design, reporting structures, migrations, optimization, backups, and secure access patterns.'],
   ['Hosting & Maintenance', 'Managed deployment, uptime checks, domain/email coordination, SSL, updates, bug fixes, and release support.']

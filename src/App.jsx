@@ -19,6 +19,24 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    const setViewportHeight = () => {
+      const viewportHeight = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${viewportHeight}px`);
+      document.documentElement.style.setProperty('--safe-area-top', 'env(safe-area-inset-top, 0px)');
+      document.documentElement.style.setProperty('--safe-area-bottom', 'env(safe-area-inset-bottom, 0px)');
+    };
+
+    setViewportHeight();
+    window.addEventListener('resize', setViewportHeight);
+    window.addEventListener('orientationchange', setViewportHeight);
+
+    return () => {
+      window.removeEventListener('resize', setViewportHeight);
+      window.removeEventListener('orientationchange', setViewportHeight);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!('speechSynthesis' in window)) return;
 
     window.speechSynthesis.cancel();

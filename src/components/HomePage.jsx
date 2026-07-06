@@ -41,7 +41,10 @@ const techItems = [
   ['🟩', 'Supabase'],
   ['🎨', 'Figma'],
   ['🗄️', 'MSSQL'],
-  ['🐍', 'Python']
+  ['🐍', 'Python'],
+  ['📱', 'Flutter'],
+  ['🔧', 'Android Studio'],
+  ['🎯', 'Tailwind CSS']
 ];
 
 const normalizeServices = services => {
