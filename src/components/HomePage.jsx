@@ -274,7 +274,13 @@ export default function HomePage({ go, menuActions }) {
             <div className="tech-grid">
               {techItems.map(([Icon, label]) => (
                 <div className="tech-pill" key={label}>
-                  <span><Icon aria-hidden="true" />{Icon}</span>
+                  <span>
+                    {typeof Icon === "string" ? (
+                      Icon
+                    ) : (
+                      <Icon aria-hidden="true" />
+                    )}
+                  </span>
                   {label}
                 </div>
               ))}
