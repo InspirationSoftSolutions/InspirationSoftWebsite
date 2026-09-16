@@ -196,7 +196,14 @@ h3 { font-size: 1.2rem; }
   transform-style: preserve-3d;
   animation: floatCard 5s ease-in-out infinite;
 }
-.logo-stage img { width: 100%; display: block; border-radius: 6px; }
+.logo-stage picture { display: block; }
+.logo-stage img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
 
 .logo-build {
   position: absolute;
@@ -1574,7 +1581,7 @@ body[data-theme="dark"] .logo-stage {
   overflow: hidden;
   background:
     linear-gradient(135deg, rgba(255,255,255,.94), rgba(249,243,255,.86)),
-    url('/assets/inspiration-logo-transparent.png') right 5% center / min(520px, 48vw) auto no-repeat;
+    url('/assets/inspiration-logo-1040.webp') right 5% center / min(520px, 48vw) auto no-repeat;
 }
 
 .services-section::before {
@@ -1597,7 +1604,7 @@ body[data-theme="dark"] .logo-stage {
 body[data-theme="dark"] .services-section {
   background:
     linear-gradient(135deg, rgba(6,3,15,.96), rgba(17,10,40,.9)),
-    url('/assets/inspiration-logo-transparent.png') right 5% center / min(520px, 48vw) auto no-repeat;
+    url('/assets/inspiration-logo-1040.webp') right 5% center / min(520px, 48vw) auto no-repeat;
 }
 
 .service-card {

@@ -1,5 +1,5 @@
-import React from 'react';
-import { headertransparentlogo,headerlogo } from './data';
+import React, { useState } from 'react';
+import { headertransparentlogo } from './data';
 import {
   FaMinus,
   FaMoon,
@@ -11,10 +11,11 @@ import {
 
 export default function Header({ go, onToggleTheme, onChangeFont, onResetFont, onToggleVoice, activeTheme, voiceOn }) {
   const nav = ['services', 'solutions', 'process', 'technologies', 'contact'];
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <nav className="navbar navbar-expand-lg fixed-top glass-nav" aria-label="Primary navigation">
       <div className="container">
-        <button className="navbar-brand brand-button" onClick={() => go('home')}>
+        <button className="navbar-brand brand-button" onClick={() => { setMenuOpen(false); go('home'); }}>
           <img className="header-logo-full" src={headertransparentlogo} alt="Inspiration Soft Solutions" width="1100" height="227" />
         </button>
         <div className="header-controls">
@@ -55,12 +56,12 @@ export default function Header({ go, onToggleTheme, onChangeFont, onResetFont, o
             {voiceOn ? <FaVolumeXmark aria-hidden="true" /> : <FaVolumeHigh aria-hidden="true" />}
           </button>
         </div>
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button className="navbar-toggler" type="button" aria-controls="mainNav" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen(open => !open)}>
           <span className="navbar-toggler-icon" />
         </button>
-        <div className="collapse navbar-collapse" id="mainNav">
+        <div className={`collapse navbar-collapse${menuOpen ? ' show' : ''}`} id="mainNav">
           <div className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            {nav.map(item => <a key={item} className="nav-link" href={`#${item}`}>{item}</a>)}
+            {nav.map(item => <a key={item} className="nav-link" href={`#${item}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
           </div>
         </div>
       </div>

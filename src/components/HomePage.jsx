@@ -3,7 +3,7 @@ import Header from './Header';
 import ScrollString from './ScrollString';
 import Footer from './Footer';
 import ContactSection from './ContactSection';
-import { landingVideo, loadSiteContent, logo, siteDefaults } from './data';
+import { landingVideo, loadSiteContent, siteDefaults } from './data';
 import {
   FaBootstrap,
   FaCss3,
@@ -143,13 +143,20 @@ export default function HomePage({ go, menuActions }) {
               </div>
               <div className="col-lg-5 mt-5 mt-lg-0">
                 <div className="logo-stage">
-                  <img
-                    src={logo}
-                    alt="Inspiration Soft Solutions logo"
-                    width="1254"
-                    height="1254"
-                    fetchPriority="high"
-                  />
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcSet="/assets/inspiration-logo-640.webp 640w, /assets/inspiration-logo-1040.webp 1040w"
+                      sizes="(max-width: 991px) 70vw, 520px"
+                    />
+                    <img
+                      src="/assets/inspiration-logo-1040.webp"
+                      alt="Inspiration Soft Solutions logo"
+                      width="1040"
+                      height="1040"
+                      fetchPriority="high"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>

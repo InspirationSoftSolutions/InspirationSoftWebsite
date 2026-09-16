@@ -1,7 +1,7 @@
 import { supabase } from '../lib/supabase';
-export const headertransparentlogo = '/assets/Inspiration-landscape-transperent-logo.png';
+export const headertransparentlogo = '/assets/inspiration-landscape-logo-550.webp';
 export const headerlogo = '/assets/Inspiration-landscape-logo.png';
-export const logo = '/assets/inspiration-logo-transparent.png';
+export const logo = '/assets/inspiration-logo-1040.webp';
 export const logoIcon = '/assets/inspiration-icon-transparent.png';
 export const landingVideo = '/assets/landing-background.mp4';
 export const ADMIN_ID = 'InpirationSoft';
