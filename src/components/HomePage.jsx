@@ -112,10 +112,11 @@ export default function HomePage({ go, menuActions }) {
         activeTheme={activeTheme}
         voiceOn={voiceOn}
       />
-      <main>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <main id="main-content" tabIndex="-1">
         <ScrollString />
         <section className="hero-section" id="home">
-          <video className="landing-video" src={landingVideo} autoPlay muted loop playsInline />
+          <video className="landing-video" src={landingVideo} autoPlay muted loop playsInline aria-hidden="true" />
           
           <div className="particles" aria-hidden="true">
             {Array.from({ length: 24 }, (_, index) => (
@@ -133,7 +134,7 @@ export default function HomePage({ go, menuActions }) {
             <div className="row align-items-center min-vh-100 pt-5">
               <div className="col-lg-7">
                 <p className="eyebrow">Innovate . Develop . Succeed</p>
-                <h2>Technology solutions that move growing businesses forward.</h2>
+                <h1>Technology solutions that move growing businesses forward.</h1>
                 <p className="hero-copy">Inspiration Soft Solutions designs, develops, hosts, and maintains modern digital products, from polished business websites to custom applications and finance-ready eKYC modules.</p>
                 <div className="hero-actions">
                   <a className="btn primary-action" href="#contact">Contact Us</a>
@@ -142,7 +143,13 @@ export default function HomePage({ go, menuActions }) {
               </div>
               <div className="col-lg-5 mt-5 mt-lg-0">
                 <div className="logo-stage">
-                  <img src={logo} alt="Inspiration Soft Solutions logo" />
+                  <img
+                    src={logo}
+                    alt="Inspiration Soft Solutions logo"
+                    width="1254"
+                    height="1254"
+                    fetchPriority="high"
+                  />
                 </div>
               </div>
             </div>
@@ -284,6 +291,21 @@ export default function HomePage({ go, menuActions }) {
                   {label}
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-pad services-section" id="local-services" aria-labelledby="local-services-title">
+          <div className="container">
+            <div className="section-head centered">
+              <p className="eyebrow">Local digital solutions</p>
+              <h2 id="local-services-title">Website design and custom software for businesses across Gujarat and Maharashtra</h2>
+              <p className="muted-copy mx-auto">Based in Silvassa, we work with businesses in Vapi, Daman, Surat, Vadodara, Ahmedabad, Mumbai and Pune, as well as teams across India.</p>
+            </div>
+            <div className="row g-4">
+              <div className="col-md-6 col-lg-4"><article className="service-card static-service-card"><h3>Brand, website and catalogue design</h3><p>Website design, responsive website development, catalogue design, company profiles, landing pages and logo design that present your business clearly online and in print.</p></article></div>
+              <div className="col-md-6 col-lg-4"><article className="service-card static-service-card"><h3>Custom business applications</h3><p>Custom software, web applications, CRM, HRMS, ERP, dashboards and workflow tools designed around your team’s approvals, reporting and day-to-day operations.</p></article></div>
+              <div className="col-md-6 col-lg-4"><article className="service-card static-service-card"><h3>Industry-specific software</h3><p>We build inventory management, hospital management, mutual fund and eKYC applications, plus diagnostic center websites and portals with practical workflows and secure data handling.</p></article></div>
             </div>
           </div>
         </section>

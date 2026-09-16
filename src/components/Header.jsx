@@ -15,7 +15,7 @@ export default function Header({ go, onToggleTheme, onChangeFont, onResetFont, o
     <nav className="navbar navbar-expand-lg fixed-top glass-nav" aria-label="Primary navigation">
       <div className="container">
         <button className="navbar-brand brand-button" onClick={() => go('home')}>
-          <img className="header-logo-full" src={headertransparentlogo} alt="Inspiration Soft Solutions" />
+          <img className="header-logo-full" src={headertransparentlogo} alt="Inspiration Soft Solutions" width="1100" height="227" />
         </button>
         <div className="header-controls">
           <button 

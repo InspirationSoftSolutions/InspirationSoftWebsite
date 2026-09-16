@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="container">        
         <div className="footer-grid demo-footer-grid">
           <div>
-            <img src={LOGO} alt="Inspiration Soft Solutions" className="footer-logo" />
+            <img src={LOGO} alt="Inspiration Soft Solutions" className="footer-logo" width="752" height="637" loading="lazy" />
             <p className="footer-desc">
               Tech company delivering web, software, product, database,
               hosting, and digital solutions for growing businesses.
@@ -23,7 +23,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h5 className="footer-heading">Services</h5>
+            <h2 className="footer-heading">Services</h2>
             <a href="#services" className="footer-link">Web & Software Applications</a>
             <a href="#services" className="footer-link">Website Design</a>
             <a href="#services" className="footer-link">Website Development</a>
@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h5 className="footer-heading">Solutions</h5>
+            <h2 className="footer-heading">Solutions</h2>
             <a href="#solutions" className="footer-link">Inventory Management</a>
             <a href="#solutions" className="footer-link">Construction Management</a>
             <a href="#solutions" className="footer-link">eKYC / Account Opening</a>
@@ -40,7 +40,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h5 className="footer-heading">Contact</h5>
+            <h2 className="footer-heading">Contact</h2>
             <div className="footer-contact-line">
               <FaLocationPin aria-hidden="true" />
               <span>Silvassa, Dadra and Nagar Haveli 396230, India.</span>

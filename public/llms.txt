@@ -1,0 +1,31 @@
+# Inspiration Soft Solutions
+
+Inspiration Soft Solutions is a Silvassa-based digital services company. We design and build websites, catalogues, logos, custom web applications, business software, databases, hosting, and maintenance services. We serve businesses in Silvassa, Vapi, Daman, Surat, Vadodara, Ahmedabad, Mumbai, Pune, and remotely across India.
+
+## Website
+
+- [Home](https://inspirationsoftsolutions.com/): Company overview, services, product solutions, delivery process, technologies, and enquiry form.
+- [Contact](https://inspirationsoftsolutions.com/#contact): Request a project consultation.
+- [LinkedIn](https://www.linkedin.com/company/inspirationsoftsolutions/): Company updates.
+
+## Service areas
+
+- [Silvassa](https://inspirationsoftsolutions.com/#local-services): Primary business location in Dadra and Nagar Haveli and Daman and Diu.
+- [Gujarat and Maharashtra services](https://inspirationsoftsolutions.com/#local-services): Support for businesses in Vapi, Daman, Surat, Vadodara, Ahmedabad, Mumbai, and Pune.
+
+## Services
+
+- Custom web and software applications
+- Website design and development
+- Logo creation and branding
+- Database development
+- Hosting and maintenance
+- Catalogue design and company profiles
+- CRM, HRMS, ERP, hospital management, mutual fund, eKYC, and inventory management applications
+- Diagnostic center websites and portals
+
+## Product solutions
+
+- Inventory management
+- Construction management
+- Account opening and eKYC modules
