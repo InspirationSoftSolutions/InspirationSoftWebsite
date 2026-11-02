@@ -26,6 +26,7 @@ Inspiration Soft Solutions is a Silvassa-based digital services company. We desi
 
 ## Product solutions
 
+- [InspiCare healthcare practice management](https://inspicare.inspirationsoftsolutions.com/): Cloud-based appointment, patient registration, billing, payment, and receipt management for independent doctors, clinics, hospitals, and diagnostic centres across India. Optional workflows include diagnostic studies, antenatal care, staff permissions, and multi-branch operations.
 - Inventory management
 - Construction management
 - Account opening and eKYC modules

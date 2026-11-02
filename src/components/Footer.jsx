@@ -33,6 +33,7 @@ export default function Footer() {
 
           <div>
             <h2 className="footer-heading">Solutions</h2>
+            <a href="https://inspicare.inspirationsoftsolutions.com/" target="_blank" rel="noopener noreferrer" className="footer-link">InspiCare Healthcare Software</a>
             <a href="#solutions" className="footer-link">Inventory Management</a>
             <a href="#solutions" className="footer-link">Construction Management</a>
             <a href="#solutions" className="footer-link">eKYC / Account Opening</a>

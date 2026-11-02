@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Header from './Header';
 import ScrollString from './ScrollString';
 import Footer from './Footer';
@@ -73,6 +73,8 @@ export default function HomePage({ go, menuActions }) {
   const [content, setContent] = useState(siteDefaults);
   const [activeService, setActiveService] = useState(null);
   const [activeProductIndex, setActiveProductIndex] = useState(0);
+  const [launchPopupOpen, setLaunchPopupOpen] = useState(true);
+  const launchPopupCloseRef = useRef(null);
 
   useEffect(() => {
     let alive = true;
@@ -89,6 +91,43 @@ export default function HomePage({ go, menuActions }) {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!launchPopupOpen) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    launchPopupCloseRef.current?.focus();
+
+    const handlePopupKeyDown = event => {
+      if (event.key === 'Escape') {
+        setLaunchPopupOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusableElements = event.currentTarget.querySelectorAll(
+        'a[href], button:not([disabled])'
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement?.focus();
+      }
+    };
+
+    const popup = launchPopupCloseRef.current?.closest('[role="dialog"]');
+    popup?.addEventListener('keydown', handlePopupKeyDown);
+
+    return () => {
+      popup?.removeEventListener('keydown', handlePopupKeyDown);
+      previouslyFocused?.focus?.();
+    };
+  }, [launchPopupOpen]);
 
   const { services, products, processSteps } = content;
   const displayServices = normalizeServices(services);
@@ -213,8 +252,6 @@ export default function HomePage({ go, menuActions }) {
               </div>
               <div className="col-lg-7">
                 <div className="solution-stack">
-                  
-                  
                   {products.map(([title, text], index) => {
                     const ProductIcon = productIcons[index % productIcons.length];
                     return (
@@ -240,6 +277,48 @@ export default function HomePage({ go, menuActions }) {
                   })}
                 
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-pad inspicare-section" id="inspicare" aria-labelledby="inspicare-title">
+          <div className="container">
+            <div className="row align-items-center g-5">
+              <div className="col-lg-7">
+                <p className="eyebrow">A product by Inspiration Soft Solutions</p>
+                <h2 id="inspicare-title">InspiCare healthcare practice management</h2>
+                <span className="section-divider" aria-hidden="true" />
+                <p className="muted-copy">
+                  Cloud-based software for independent doctors, clinics, hospitals, and diagnostic centres across India.
+                  Manage appointments, patient registration, billing, payments, and receipts, with optional diagnostic,
+                  antenatal care, staff permission, and multi-branch workflows.
+                </p>
+                <ul className="inspicare-capabilities">
+                  <li>Appointments and patient registration</li>
+                  <li>Billing, payments, and receipts</li>
+                  <li>Optional diagnostic and multi-branch workflows</li>
+                </ul>
+                <a
+                  className="btn primary-action product-feature-link"
+                  href="https://inspicare.inspirationsoftsolutions.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore InspiCare
+                </a>
+              </div>
+              <div className="col-lg-5">
+                <a
+                  className="inspicare-brand-panel"
+                  href="https://inspicare.inspirationsoftsolutions.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit the InspiCare product website"
+                >
+                  <img src="/assets/inspicare-logo.png" alt="InspiCare healthcare practice management logo" width="985" height="768" loading="lazy" />
+                  <span>Visit inspicare.inspirationsoftsolutions.com</span>
+                </a>
               </div>
             </div>
           </div>
@@ -338,7 +417,63 @@ export default function HomePage({ go, menuActions }) {
             </div>
           </div>
         )}
-      </main>
+        {launchPopupOpen && (
+          <div
+            className="launch-popup-backdrop"
+            role="presentation"
+            onMouseDown={event => {
+              if (event.target === event.currentTarget) setLaunchPopupOpen(false);
+            }}
+          >
+            <section
+              className="launch-popup"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="launch-popup-title"
+              aria-describedby="launch-popup-description"
+            >
+              <button
+                ref={launchPopupCloseRef}
+                className="launch-popup-close"
+                type="button"
+                onClick={() => setLaunchPopupOpen(false)}
+                aria-label="Close InspiCare launch announcement"
+              >
+                <FaXmark aria-hidden="true" />
+              </button>
+              <img
+                className="launch-popup-logo"
+                src="/assets/inspicare-logo.png"
+                alt="InspiCare logo"
+                width="985"
+                height="768"
+              />
+              <p className="eyebrow">New product launch</p>
+              <h2 id="launch-popup-title">Our New Product Launched: InspiCare</h2>
+              <p id="launch-popup-description">
+                Discover healthcare practice management for appointments, patient registration, billing, payments, and receipts.
+              </p>
+              <div className="launch-popup-actions">
+                <a
+                  className="btn primary-action"
+                  href="https://inspicare.inspirationsoftsolutions.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit InspiCare
+                </a>
+                <a
+                  className="btn secondary-action"
+                  href="#contact"
+                  onClick={() => setLaunchPopupOpen(false)}
+                >
+                  Book a Demo
+                </a>
+              </div>
+            </section>
+          </div>
+        )}
+        </main>
       <Footer />
     </>
   );
